@@ -8,3 +8,11 @@ def main(request):
     
     # Передаємо їх у шаблон під назвою 'recipes'
     return render(request, 'main.html', {'recipes': random_recipes})
+
+# pk (primary key) - це id категорії, який прийде з URL-адреси
+def category_detail(request, pk):
+    # Шукаємо в базі всі рецепти, у яких id категорії співпадає з pk
+    category_recipes = Recipe.objects.filter(category_id=pk)
+    
+    # Передаємо ці рецепти у шаблон.
+    return render(request, 'category_detail.html', {'category': category_recipes})

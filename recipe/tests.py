@@ -33,3 +33,20 @@ class RecipeViewsTest(TestCase):
         
         # Найголовніше: перевіряємо, чи рецептів рівно 10 
         self.assertEqual(len(response.context['recipes']), 10)
+
+
+    def test_category_detail_view(self):
+        # Імітуємо запит на сторінку категорії, передаючи id нашої тестової категорії
+        response = self.client.get(reverse('category_detail', args=[self.test_category.id]))
+        
+        # Перевіряємо статус
+        self.assertEqual(response.status_code, 200)
+        
+        # Перевіряємо шаблон
+        self.assertTemplateUsed(response, 'category_detail.html')
+        
+        # Перевіряємо, чи передалась змінна 'category'
+        self.assertTrue('category' in response.context)
+        
+        # Перевіряємо, чи повернулися всі 12 рецептів, які ми створили для цієї категорії в setUp
+        self.assertEqual(len(response.context['category']), 12)

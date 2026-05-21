@@ -1,18 +1,18 @@
-from django.shortcuts import render
+п»їfrom django.shortcuts import render
 from .models import Recipe
 
 def main(request):
-    # Беремо 10 випадкових записів з бази даних
-    # order_by('?') перемішує записи, а [:10] бере перші 10
+    # Р‘РµСЂРµРјРѕ 10 РІРёРїР°РґРєРѕРІРёС… Р·Р°РїРёСЃС–РІ Р· Р±Р°Р·Рё РґР°РЅРёС…
+    # order_by('?') РїРµСЂРµРјС–С€СѓС” Р·Р°РїРёСЃРё, Р° [:10] Р±РµСЂРµ РїРµСЂС€С– 10
     random_recipes = Recipe.objects.order_by('?')[:10]
     
-    # Передаємо їх у шаблон під назвою 'recipes'
+    # РџРµСЂРµРґР°С”РјРѕ С—С… Сѓ С€Р°Р±Р»РѕРЅ РїС–Рґ РЅР°Р·РІРѕСЋ 'recipes'
     return render(request, 'main.html', {'recipes': random_recipes})
 
-# pk (primary key) - це id категорії, який прийде з URL-адреси
+# pk (primary key) - С†Рµ id РєР°С‚РµРіРѕСЂС–С—, СЏРєРёР№ РїСЂРёР№РґРµ Р· URL-Р°РґСЂРµСЃРё
 def category_detail(request, pk):
-    # Шукаємо в базі всі рецепти, у яких id категорії співпадає з pk
+    # РЁСѓРєР°С”РјРѕ РІ Р±Р°Р·С– РІСЃС– СЂРµС†РµРїС‚Рё, Сѓ СЏРєРёС… id РєР°С‚РµРіРѕСЂС–С— СЃРїС–РІРїР°РґР°С” Р· pk
     category_recipes = Recipe.objects.filter(category_id=pk)
     
-    # Передаємо ці рецепти у шаблон.
+    # РџРµСЂРµРґР°С”РјРѕ С†С– СЂРµС†РµРїС‚Рё Сѓ С€Р°Р±Р»РѕРЅ.
     return render(request, 'category_detail.html', {'category': category_recipes})

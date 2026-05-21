@@ -17,3 +17,19 @@ class RecipeViewsTest(TestCase):
                 ingredients="Test Ingr",
                 category=self.test_category
             )
+
+    def test_main_view(self):
+        # Імітуємо запит користувача на головну сторінку
+        response = self.client.get(reverse('main'))
+        
+        # Перевіряємо, чи успішно завантажилась сторінка (код 200 - OK)
+        self.assertEqual(response.status_code, 200)
+        
+        # Перевіряємо, чи правильний HTML-шаблон використано
+        self.assertTemplateUsed(response, 'main.html')
+        
+        # Перевіряємо, чи передались 'recipes' у шаблон
+        self.assertTrue('recipes' in response.context)
+        
+        # Найголовніше: перевіряємо, чи рецептів рівно 10 
+        self.assertEqual(len(response.context['recipes']), 10)
